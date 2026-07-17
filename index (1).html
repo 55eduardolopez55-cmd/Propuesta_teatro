@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta · Estrategia y Gestión Integral de Comunicación Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0d0a;
+  --bg-2:#161310;
+  --card:#1b1712;
+  --card-2:#211c15;
+  --line:rgba(212,175,106,.14);
+  --line-soft:rgba(255,255,255,.07);
+  --gold:#d4af6a;
+  --gold-2:#c9a24b;
+  --gold-deep:#8f7136;
+  --cream:#f3ecdd;
+  --muted:#a89d88;
+  --muted-2:#7d7462;
+  --green:#3e6b52;
+  --green-soft:rgba(98,158,126,.12);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--cream);
+  font-family:'Inter',system-ui,sans-serif;
+  font-weight:300;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold);color:#14110c}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:400;line-height:1.15}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+section{padding:96px 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold);font-weight:500;margin-bottom:22px;white-space:nowrap;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);opacity:.6}
+.section-title{font-size:clamp(30px,4vw,44px);margin-bottom:18px}
+.section-lead{color:var(--muted);max-width:640px;font-size:16.5px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  backdrop-filter:blur(14px);
+  background:rgba(15,13,10,.72);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav-inner{max-width:1120px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:'Fraunces',serif;font-size:17px;letter-spacing:.02em;color:var(--cream);text-decoration:none}
+.brand em{color:var(--gold);font-style:normal}
+.nav-links{display:flex;gap:28px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;transition:color .25s}
+.nav-links a:hover{color:var(--gold)}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:150px 0 90px;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% -8%, rgba(212,175,106,.16), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 88% 100%, rgba(212,175,106,.06), transparent 60%);
+  pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;top:0;bottom:0;width:1px;left:50%;
+  background:linear-gradient(to bottom,rgba(212,175,106,.35),transparent 55%);
+  pointer-events:none;
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:70px;align-items:end}
+.hero h1{font-size:clamp(38px,5.4vw,64px);margin:0 0 24px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{color:var(--muted);font-size:17px;max-width:560px;margin-bottom:36px}
+.hero-sub strong{color:var(--cream);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:44px}
+.chip{
+  border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px;font-size:12.5px;color:var(--gold);
+  letter-spacing:.04em;background:rgba(212,175,106,.05);
+}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:15px 30px;border-radius:999px;
+  font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
+  text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:#171309;box-shadow:0 10px 34px rgba(212,175,106,.22)}
+.btn-ghost{border:1px solid var(--line);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--gold)}
+.hero-side{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(160deg,var(--card),var(--bg-2));
+  padding:30px;
+}
+.hero-side h3{font-size:15px;color:var(--gold);margin-bottom:18px;letter-spacing:.06em;text-transform:uppercase;font-family:'Inter';font-weight:600}
+.hero-side ul{list-style:none}
+.hero-side li{
+  padding:11px 0;border-bottom:1px solid var(--line-soft);
+  font-size:14px;color:var(--muted);display:flex;gap:12px;align-items:baseline;
+}
+.hero-side li:last-child{border:none}
+.hero-side li span{color:var(--gold);font-family:'Fraunces',serif}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:44px}}
+
+/* ===== OBJETIVOS ===== */
+.obj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+.obj-card{
+  border:1px solid var(--line-soft);border-radius:var(--radius);
+  background:var(--card);padding:28px 24px;transition:border-color .3s,transform .3s;
+}
+.obj-card:hover{border-color:var(--line);transform:translateY(-4px)}
+.obj-num{font-family:'Fraunces',serif;font-size:15px;color:var(--gold);margin-bottom:14px;letter-spacing:.1em}
+.obj-card h3{font-size:18px;margin-bottom:10px}
+.obj-card p{font-size:13.5px;color:var(--muted)}
+@media(max-width:900px){.obj-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.obj-grid{grid-template-columns:1fr}}
+
+/* ===== SERVICIOS ===== */
+.svc-list{margin-top:56px;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line-soft)}
+.svc{
+  display:grid;grid-template-columns:70px 1fr 1.1fr;gap:34px;
+  padding:40px 0;border-bottom:1px solid var(--line-soft);align-items:start;
+}
+.svc-icon{
+  width:52px;height:52px;border-radius:14px;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;background:rgba(212,175,106,.06);
+}
+.svc-icon svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-size:23px;margin-bottom:12px}
+.svc h3 small{display:block;font-family:'Inter';font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted-2);margin-bottom:8px;font-weight:600}
+.svc-desc{color:var(--muted);font-size:15px}
+.svc ul{list-style:none}
+.svc ul li{font-size:14px;color:var(--muted);padding:6px 0 6px 22px;position:relative}
+.svc ul li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:1px;background:var(--gold)}
+@media(max-width:900px){.svc{grid-template-columns:52px 1fr}.svc>div:last-child{grid-column:2}}
+
+/* ===== CONTENIDOS ===== */
+.net-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:48px 0 60px}
+.net-card{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(165deg,var(--card-2),var(--card));
+  padding:30px 26px;position:relative;overflow:hidden;
+}
+.net-card::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.net-role{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px}
+.net-card h3{font-size:24px;margin-bottom:10px}
+.net-card p{font-size:13.5px;color:var(--muted)}
+@media(max-width:800px){.net-grid{grid-template-columns:1fr}}
+
+.freq-table{width:100%;border-collapse:collapse;margin-top:10px;border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+.freq-table th{
+  text-align:left;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;padding:16px 20px;background:rgba(212,175,106,.06);
+  border-bottom:1px solid var(--line);
+}
+.freq-table td{padding:15px 20px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line-soft);vertical-align:top}
+.freq-table tr:last-child td{border-bottom:none}
+.freq-table td:first-child{color:var(--cream);font-weight:500;white-space:nowrap}
+.freq-table .tag{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:2px 9px;font-size:11.5px;color:var(--gold);margin:1px 3px 1px 0;white-space:nowrap}
+.freq-note{margin-top:18px;font-size:13.5px;color:var(--muted-2)}
+@media(max-width:760px){.freq-table{display:block;overflow-x:auto;white-space:normal}}
+
+/* ===== CRONOGRAMA ===== */
+.tabs{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+  border:1px solid var(--line-soft);border-radius:var(--radius) var(--radius) 0 0;
+  overflow:hidden;margin-top:56px;background:var(--bg-2);
+}
+.tab{
+  padding:22px 18px;cursor:pointer;border:none;background:transparent;
+  text-align:left;border-right:1px solid var(--line-soft);
+  transition:background .3s;border-bottom:3px solid transparent;
+}
+.tab:last-child{border-right:none}
+.tab .tab-week{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-2);font-weight:600;display:block;margin-bottom:7px}
+.tab .tab-name{font-family:'Fraunces',serif;font-size:16.5px;color:var(--muted)}
+.tab.active{background:var(--green);border-bottom-color:var(--gold)}
+.tab.active .tab-week,.tab.active .tab-name{color:#f0f4ef}
+@media(max-width:860px){.tabs{grid-template-columns:repeat(2,1fr)}.tab{border-bottom:1px solid var(--line-soft)}}
+.tab-panel{
+  border:1px solid var(--line-soft);border-top:none;border-radius:0 0 var(--radius) var(--radius);
+  background:var(--card);padding:44px;display:none;
+}
+.tab-panel.active{display:block;animation:fadeIn .45s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel-head{display:grid;grid-template-columns:1.4fr .9fr;gap:34px;align-items:start;margin-bottom:34px}
+.panel-head h3{font-size:clamp(22px,2.6vw,30px);margin-bottom:12px}
+.panel-head p{color:var(--muted);font-size:15px}
+.deliverable{
+  background:var(--green-soft);border:1px solid rgba(98,158,126,.25);
+  border-radius:14px;padding:20px 22px;font-size:14px;color:#cfe3d6;
+}
+.deliverable strong{color:#8fc7a5;font-weight:600}
+@media(max-width:760px){.panel-head{grid-template-columns:1fr}.tab-panel{padding:28px 20px}}
+.crono-table{width:100%;border-collapse:collapse;border:1px solid var(--line-soft);border-radius:14px;overflow:hidden}
+.crono-table th{
+  text-align:left;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;padding:14px 20px;background:rgba(212,175,106,.05);
+  border-bottom:1px solid var(--line);
+}
+.crono-table td{padding:16px 20px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line-soft);vertical-align:top}
+.crono-table tr:last-child td{border-bottom:none}
+.crono-table td:first-child{color:var(--cream);font-weight:500;white-space:nowrap}
+@media(max-width:640px){.crono-table td:first-child{white-space:normal}}
+
+/* ===== INVERSIÓN ===== */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.price-card{
+  border:1px solid var(--line-soft);border-radius:var(--radius);
+  background:var(--card);padding:34px 28px;display:flex;flex-direction:column;
+  position:relative;transition:border-color .3s,transform .3s;
+}
+.price-card:hover{border-color:var(--line);transform:translateY(-4px)}
+.price-card.featured{border-color:var(--gold);background:linear-gradient(170deg,var(--card-2),var(--card))}
+.price-badge{
+  position:absolute;top:-13px;left:28px;background:var(--gold);color:#171309;
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+  padding:6px 14px;border-radius:999px;
+}
+.price-label{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px}
+.price-amount{font-family:'Fraunces',serif;font-size:42px;margin-bottom:4px}
+.price-amount small{font-size:16px;color:var(--muted);font-family:'Inter'}
+.price-per{font-size:13px;color:var(--muted-2);margin-bottom:24px}
+.price-card ul{list-style:none;flex:1}
+.price-card ul li{font-size:13.5px;color:var(--muted);padding:7px 0 7px 24px;position:relative;border-bottom:1px solid var(--line-soft)}
+.price-card ul li:last-child{border:none}
+.price-card ul li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:1px;background:var(--gold)}
+@media(max-width:900px){.price-grid{grid-template-columns:1fr}}
+.price-disclaimer{
+  margin-top:26px;border:1px dashed var(--line);border-radius:14px;
+  padding:22px 26px;font-size:13.5px;color:var(--muted);background:rgba(212,175,106,.04);
+}
+.price-disclaimer strong{color:var(--gold);font-weight:600}
+.month-total{
+  margin-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  border:1px solid var(--line-soft);border-radius:14px;padding:22px 26px;background:var(--bg-2);
+}
+.month-total p{font-size:14px;color:var(--muted)}
+.month-total .amount{font-family:'Fraunces',serif;font-size:26px;color:var(--gold)}
+.conditions{margin-top:56px}
+.conditions h3{font-size:20px;margin-bottom:20px}
+.cond-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+.cond-list li{font-size:13.5px;color:var(--muted);padding:12px 0 12px 26px;position:relative;border-bottom:1px solid var(--line-soft)}
+.cond-list li::before{content:"";position:absolute;left:0;top:21px;width:12px;height:1px;background:var(--gold)}
+@media(max-width:700px){.cond-list{grid-template-columns:1fr}}
+
+/* ===== CTA / FOOTER ===== */
+.final{
+  text-align:center;padding:110px 0;
+  background:radial-gradient(ellipse 60% 60% at 50% 100%, rgba(212,175,106,.1), transparent 65%);
+}
+.final h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:18px}
+.final h2 em{font-style:italic;color:var(--gold)}
+.final p{color:var(--muted);max-width:520px;margin:0 auto 40px;font-size:16px}
+footer{border-top:1px solid var(--line-soft);padding:34px 0;text-align:center}
+footer p{font-size:12px;color:var(--muted-2);letter-spacing:.06em}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#top">Propuesta <em>·</em> Comunicación Digital</a>
+    <div class="nav-links">
+      <a href="#proyecto">El proyecto</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#contenidos">Contenidos</a>
+      <a href="#cronograma">Cronograma</a>
+      <a href="#inversion">Inversión</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Propuesta comercial</span>
+      <h1>Estrategia y gestión integral de <em>Comunicación&nbsp;Digital</em></h1>
+      <p class="hero-sub">Propuesta para el <strong>lanzamiento y temporada de [Nombre de la obra]</strong> en <strong>[Recinto], Santa Fe, Ciudad de México</strong> — una producción con un elenco de cinco actrices reconocidas del medio.</p>
+      <div class="chips">
+        <span class="chip">Landing page con venta de boletos</span>
+        <span class="chip">Estrategia digital</span>
+        <span class="chip">Contenidos y redes sociales</span>
+        <span class="chip">Pauta Meta Ads</span>
+        <span class="chip">Monitoreo de medios</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#servicios">Ver la propuesta</a>
+        <a class="btn btn-ghost" href="#inversion">Ver inversión</a>
+      </div>
+    </div>
+    <aside class="hero-side">
+      <h3>El proyecto en breve</h3>
+      <ul>
+        <li><span>01</span> Obra de teatro en estreno, recinto ubicado en Santa Fe</li>
+        <li><span>02</span> Elenco de 5 actrices con trayectoria y público propio</li>
+        <li><span>03</span> Venta de boletos 100% digital desde plataforma propia</li>
+        <li><span>04</span> Comunicación continua: antes, durante y después del estreno</li>
+      </ul>
+    </aside>
+  </div>
+</header>
+
+<section id="proyecto">
+  <div class="wrap">
+    <span class="eyebrow reveal">El proyecto</span>
+    <h2 class="section-title reveal">Convertir audiencia en asistentes</h2>
+    <p class="section-lead reveal">Una obra con cinco actrices conocidas ya tiene el activo más difícil de construir: público que las sigue. El trabajo digital consiste en capturar esa atención, llevarla a una plataforma propia y convertirla en boletos vendidos — función tras función, durante toda la temporada.</p>
+    <div class="obj-grid">
+      <div class="obj-card reveal">
+        <div class="obj-num">01</div>
+        <h3>Posicionar el estreno</h3>
+        <p>Instalar la obra en la conversación digital del público objetivo antes de levantar el telón.</p>
+      </div>
+      <div class="obj-card reveal">
+        <div class="obj-num">02</div>
+        <h3>Vender boletos en línea</h3>
+        <p>Centralizar la compra en una landing page propia, medible y optimizada para convertir.</p>
+      </div>
+      <div class="obj-card reveal">
+        <div class="obj-num">03</div>
+        <h3>Construir base de datos</h3>
+        <p>Capturar leads de cada interesado para esta temporada y las futuras producciones.</p>
+      </div>
+      <div class="obj-card reveal">
+        <div class="obj-num">04</div>
+        <h3>Acumular prueba social</h3>
+        <p>Monitorear prensa y reseñas para integrarlas como argumento de compra en todos los canales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios" style="background:var(--bg-2)">
+  <div class="wrap">
+    <span class="eyebrow reveal">Qué incluye</span>
+    <h2 class="section-title reveal">Alcance del servicio</h2>
+    <p class="section-lead reveal">Cinco frentes de trabajo operados de forma integrada, con un solo objetivo: boletos vendidos.</p>
+
+    <div class="svc-list">
+      <div class="svc reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h5M8 16h8"/></svg></div>
+        <div>
+          <h3><small>Frente 01</small>Landing page con venta integrada</h3>
+          <p class="svc-desc">Diseño y desarrollo de la plataforma web oficial de la obra, con compra de boletos dentro de la misma página.</p>
+        </div>
+        <div>
+          <ul>
+            <li>Secciones: sinopsis, elenco, ficha técnica, funciones y precios, galería, prensa, FAQ y compra</li>
+            <li>Integración de plataforma de ticketing (compra embebida o botón directo)</li>
+            <li>Instalación de Pixel de Meta y Google Analytics 4</li>
+            <li>Optimización móvil y de velocidad de carga</li>
+            <li>Actualizaciones durante la temporada</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></div>
+        <div>
+          <h3><small>Frente 02</small>Estrategia digital</h3>
+          <p class="svc-desc">El plan maestro que ordena cada publicación, cada peso de pauta y cada mensaje.</p>
+        </div>
+        <div>
+          <ul>
+            <li>Diagnóstico inicial y definición de públicos objetivo</li>
+            <li>Plan de comunicación por fases: teaser, preventa, venta activa y temporada</li>
+            <li>Calendario de contenidos mensual</li>
+            <li>Plan de medios con distribución de presupuesto por fase</li>
+            <li>Definición de KPIs y reportes mensuales de resultados</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5-9 9"/></svg></div>
+        <div>
+          <h3><small>Frente 03</small>Generación y publicación de contenidos</h3>
+          <p class="svc-desc">Contenido estratégico y constante, construido alrededor del elenco y la puesta en escena.</p>
+        </div>
+        <div>
+          <ul>
+            <li>Reels, carruseles, fotos de escena y quote cards semanales</li>
+            <li>Historias activas en días de función y eventos</li>
+            <li>Copywriting en el tono de la producción</li>
+            <li>Diseño de artes derivados del cartel oficial (key art)</li>
+            <li>Cobertura digital de conferencia de prensa, estreno y eventos especiales</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+        <div>
+          <h3><small>Frente 04</small>Pauta publicitaria (Meta Ads)</h3>
+          <p class="svc-desc">Campañas orientadas a un solo resultado: la compra del boleto.</p>
+        </div>
+        <div>
+          <ul>
+            <li>Campañas por fase: awareness, tráfico, conversión y retargeting</li>
+            <li>Segmentación por intereses, públicos similares y geolocalización del recinto</li>
+            <li>Atracción de leads hacia la compra de boletos</li>
+            <li>Optimización semanal de presupuesto, creativos y audiencias</li>
+            <li>Reporte de costo por resultado y retorno de inversión (ROAS)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div>
+          <h3><small>Frente 05</small>Monitoreo de medios</h3>
+          <p class="svc-desc">Cada mención en prensa se convierte en material de venta dentro de la landing y las redes.</p>
+        </div>
+        <div>
+          <ul>
+            <li>Clipping de menciones en prensa, blogs, radio y TV</li>
+            <li>Curaduría de reseñas y citas destacadas</li>
+            <li>Integración de logos de medios y frases de críticos en la landing page</li>
+            <li>Alerta de menciones relevantes para aprovechar en tiempo real</li>
+            <li>Reporte mensual de cobertura mediática</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contenidos">
+  <div class="wrap">
+    <span class="eyebrow reveal">Plan de contenidos</span>
+    <h2 class="section-title reveal">Redes, formatos y frecuencias</h2>
+    <p class="section-lead reveal">Tres plataformas con roles distintos, operadas con un volumen de contenido pensado para sostener la venta durante toda la temporada.</p>
+
+    <div class="net-grid">
+      <div class="net-card reveal">
+        <div class="net-role">Canal principal</div>
+        <h3>Instagram</h3>
+        <p>El escaparate de la obra. Aquí vive el público que ya sigue a las cinco actrices: reels, historias, carruseles y la comunidad más activa del proyecto.</p>
+      </div>
+      <div class="net-card reveal">
+        <div class="net-role">Canal de venta</div>
+        <h3>Facebook</h3>
+        <p>El canal de conversión. Público de 35 a 60 años que compra teatro en Santa Fe, eventos de funciones, retargeting y la mayor efectividad de pauta.</p>
+      </div>
+      <div class="net-card reveal">
+        <div class="net-role">Canal de descubrimiento</div>
+        <h3>TikTok</h3>
+        <p>Alcance orgánico y públicos nuevos. Detrás de cámaras, ensayos, tendencias adaptadas y el lado más humano del elenco.</p>
+      </div>
+    </div>
+
+    <table class="freq-table reveal">
+      <thead>
+        <tr>
+          <th>Tipo de contenido</th>
+          <th>Formato</th>
+          <th>Frecuencia</th>
+          <th>Plataformas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Reel</td>
+          <td>Video vertical 9:16 · 15 a 60 seg · escenas, elenco, detrás de cámaras</td>
+          <td>3 por semana · 12 al mes</td>
+          <td><span class="tag">Instagram</span><span class="tag">Facebook</span><span class="tag">TikTok</span></td>
+        </tr>
+        <tr>
+          <td>Carrusel</td>
+          <td>1080×1350 (4:5) · 4 a 8 tarjetas · presentación de personajes, datos de la obra</td>
+          <td>1 por semana · 4 al mes</td>
+          <td><span class="tag">Instagram</span><span class="tag">Facebook</span></td>
+        </tr>
+        <tr>
+          <td>Foto de escena</td>
+          <td>1080×1350 (4:5) · fotografía de producción y ensayos</td>
+          <td>2 por semana · 8 al mes</td>
+          <td><span class="tag">Instagram</span><span class="tag">Facebook</span></td>
+        </tr>
+        <tr>
+          <td>Quote card</td>
+          <td>1080×1080 (1:1) · frases de la obra, reseñas y citas de prensa</td>
+          <td>1 por semana · 4 al mes</td>
+          <td><span class="tag">Instagram</span><span class="tag">Facebook</span></td>
+        </tr>
+        <tr>
+          <td>Historias</td>
+          <td>Vertical 9:16 · avisos de función, boletos, encuestas, countdown</td>
+          <td>4 a 5 días por semana · diarias en días de función y eventos</td>
+          <td><span class="tag">Instagram</span><span class="tag">Facebook</span></td>
+        </tr>
+        <tr>
+          <td>Video nativo TikTok</td>
+          <td>Vertical 9:16 · tendencias adaptadas y momentos del elenco</td>
+          <td>2 por semana · 8 al mes</td>
+          <td><span class="tag">TikTok</span></td>
+        </tr>
+        <tr>
+          <td>En vivo con elenco</td>
+          <td>Transmisión de 20 a 30 min · conversación, preguntas del público</td>
+          <td>1 al mes</td>
+          <td><span class="tag">Instagram</span></td>
+        </tr>
+        <tr>
+          <td>Cobertura de evento</td>
+          <td>Foto y video en tiempo real · conferencia de prensa, estreno, eventos especiales</td>
+          <td>1 evento incluido al mes</td>
+          <td><span class="tag">Instagram</span><span class="tag">Facebook</span><span class="tag">TikTok</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="freq-note reveal">Volumen mensual aproximado: 36 a 40 piezas de contenido entre feed, reels y video nativo, más historias continuas. Todo el material se deriva del cartel oficial y de las sesiones de foto y video de la producción.</p>
+  </div>
+</section>
+
+<section id="cronograma" style="background:var(--bg-2)">
+  <div class="wrap">
+    <span class="eyebrow reveal">Plan de trabajo</span>
+    <h2 class="section-title reveal">Cronograma de implementación y lanzamiento</h2>
+    <p class="section-lead reveal">Cinco etapas: cuatro semanas hacia el lanzamiento y una fase continua de temporada. Las fechas exactas se fijan en la sesión de arranque.</p>
+
+    <div class="tabs reveal">
+      <button class="tab active" data-tab="t1">
+        <span class="tab-week">Semana 1</span>
+        <span class="tab-name">Fundación y estrategia</span>
+      </button>
+      <button class="tab" data-tab="t2">
+        <span class="tab-week">Semana 2</span>
+        <span class="tab-name">Desarrollo web</span>
+      </button>
+      <button class="tab" data-tab="t3">
+        <span class="tab-week">Semana 3</span>
+        <span class="tab-name">Pre-lanzamiento</span>
+      </button>
+      <button class="tab" data-tab="t4">
+        <span class="tab-week">Semana 4</span>
+        <span class="tab-name">Venta activa</span>
+      </button>
+      <button class="tab" data-tab="t5">
+        <span class="tab-week">Semana 5+</span>
+        <span class="tab-name">Estreno y temporada</span>
+      </button>
+    </div>
+
+    <div class="tab-panel active" id="t1">
+      <div class="panel-head">
+        <div>
+          <h3>Semana 1 — Fundación y estrategia digital</h3>
+          <p>Se establecen objetivos, públicos, tono de comunicación y el plan maestro del lanzamiento.</p>
+        </div>
+        <div class="deliverable"><strong>Entregable:</strong> estrategia digital aprobada, wireframe de la landing page y calendario de contenidos del primer mes.</div>
+      </div>
+      <table class="crono-table">
+        <thead><tr><th>Fecha</th><th>Actividad principal</th><th>Resultado esperado</th></tr></thead>
+        <tbody>
+          <tr><td>Día 1</td><td>Sesión de arranque: objetivos, entrega de accesos, material gráfico e información oficial de la obra.</td><td>Proyecto alineado y accesos completos.</td></tr>
+          <tr><td>Día 2</td><td>Auditoría digital, definición de públicos objetivo y tono de voz de la comunicación.</td><td>Perfiles de audiencia y lineamientos de comunicación.</td></tr>
+          <tr><td>Día 3</td><td>Diseño de la estrategia por fases y plan de medios con distribución de la pauta.</td><td>Plan de medios y fases aprobado.</td></tr>
+          <tr><td>Día 4</td><td>Wireframe y propuesta de diseño de la landing page.</td><td>Estructura de la landing validada.</td></tr>
+          <tr><td>Día 5</td><td>Construcción del calendario de contenidos del primer mes.</td><td>Calendario listo para producción.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tab-panel" id="t2">
+      <div class="panel-head">
+        <div>
+          <h3>Semana 2 — Desarrollo web y configuración</h3>
+          <p>Construcción de la plataforma de venta y de toda la infraestructura de medición.</p>
+        </div>
+        <div class="deliverable"><strong>Entregable:</strong> landing page en ambiente de pruebas con flujo de compra validado de extremo a extremo.</div>
+      </div>
+      <table class="crono-table">
+        <thead><tr><th>Fecha</th><th>Actividad principal</th><th>Resultado esperado</th></tr></thead>
+        <tbody>
+          <tr><td>Día 1</td><td>Desarrollo de la landing page: estructura, secciones y diseño visual.</td><td>Landing al 60% de avance.</td></tr>
+          <tr><td>Día 2</td><td>Integración de la plataforma de ticketing y el botón de compra.</td><td>Compra habilitada en modo prueba.</td></tr>
+          <tr><td>Día 3</td><td>Instalación de Pixel de Meta, Google Analytics 4 y eventos de conversión.</td><td>Medición configurada.</td></tr>
+          <tr><td>Día 4</td><td>Pruebas de compra completas, velocidad de carga y versión móvil.</td><td>Flujo validado sin errores.</td></tr>
+          <tr><td>Día 5</td><td>Producción del primer lote de contenidos: reels y artes.</td><td>Banco de contenido inicial.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tab-panel" id="t3">
+      <div class="panel-head">
+        <div>
+          <h3>Semana 3 — Pre-lanzamiento</h3>
+          <p>Se genera expectativa con el anuncio oficial y se activa la primera pauta.</p>
+        </div>
+        <div class="deliverable"><strong>Entregable:</strong> landing publicada, campaña teaser activa y primeras menciones en medios.</div>
+      </div>
+      <table class="crono-table">
+        <thead><tr><th>Fecha</th><th>Actividad principal</th><th>Resultado esperado</th></tr></thead>
+        <tbody>
+          <tr><td>Día 1</td><td>Publicación de la landing page y anuncio oficial de la obra en redes.</td><td>Landing en vivo y estreno anunciado.</td></tr>
+          <tr><td>Día 2</td><td>Activación de pauta de awareness: teaser y video del elenco.</td><td>Campaña en circulación.</td></tr>
+          <tr><td>Día 3</td><td>Presentación del elenco: serie de cinco perfiles, uno por actriz.</td><td>Elenco presentado al público.</td></tr>
+          <tr><td>Día 4</td><td>Anuncio de temporada, fechas y precios. Apertura de preventa.</td><td>Preventa activa.</td></tr>
+          <tr><td>Día 5</td><td>Monitoreo de primeros resultados y ajuste de segmentaciones.</td><td>Optimización documentada.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tab-panel" id="t4">
+      <div class="panel-head">
+        <div>
+          <h3>Semana 4 — Lanzamiento y venta activa</h3>
+          <p>Venta general abierta y máxima inversión en campañas de conversión.</p>
+        </div>
+        <div class="deliverable"><strong>Entregable:</strong> primer reporte de ventas digitales y plan de optimización.</div>
+      </div>
+      <table class="crono-table">
+        <thead><tr><th>Fecha</th><th>Actividad principal</th><th>Resultado esperado</th></tr></thead>
+        <tbody>
+          <tr><td>Día 1</td><td>Apertura de venta general y campaña de conversión al 100% del presupuesto.</td><td>Ventas activas.</td></tr>
+          <tr><td>Día 2</td><td>Activación de retargeting a visitantes que no completaron la compra.</td><td>Recuperación de interesados.</td></tr>
+          <tr><td>Día 3</td><td>Contenido de urgencia: funciones, disponibilidad y llamados a la compra.</td><td>Urgencia comunicada.</td></tr>
+          <tr><td>Día 4</td><td>Pruebas A/B de creativos, copys y audiencias.</td><td>Creativos ganadores identificados.</td></tr>
+          <tr><td>Día 5</td><td>Primer reporte: ventas, costo por compra y retorno de inversión.</td><td>Reporte entregado y plan de ajuste.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tab-panel" id="t5">
+      <div class="panel-head">
+        <div>
+          <h3>Semana 5 en adelante — Estreno y temporada</h3>
+          <p>Cobertura del estreno y operación continua para sostener la venta función a función.</p>
+        </div>
+        <div class="deliverable"><strong>Entregable:</strong> cobertura de la noche de estreno, clipping de medios y reportes mensuales de resultados.</div>
+      </div>
+      <table class="crono-table">
+        <thead><tr><th>Fecha</th><th>Actividad principal</th><th>Resultado esperado</th></tr></thead>
+        <tbody>
+          <tr><td>Semanal</td><td>Publicación de contenidos según calendario: reels, posts, historias y TikTok.</td><td>Presencia digital activa y constante.</td></tr>
+          <tr><td>Semanal</td><td>Gestión y optimización de pauta: conversión y retargeting.</td><td>Ventas sostenidas durante la temporada.</td></tr>
+          <tr><td>Evento</td><td>Cobertura digital en tiempo real de la noche de estreno.</td><td>Contenido en vivo y material de prueba social.</td></tr>
+          <tr><td>Mensual</td><td>Clipping de medios y curaduría de reseñas para integrar en landing y redes.</td><td>Prueba social actualizada.</td></tr>
+          <tr><td>Mensual</td><td>Reporte de resultados con recomendaciones para el siguiente periodo.</td><td>Decisiones tomadas con datos.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="inversion">
+  <div class="wrap">
+    <span class="eyebrow reveal">Inversión</span>
+    <h2 class="section-title reveal">Estructura de costos</h2>
+    <p class="section-lead reveal">Dos conceptos de honorarios más la inversión publicitaria, que se paga por separado y de forma transparente.</p>
+
+    <div class="price-grid">
+      <div class="price-card featured reveal">
+        <span class="price-badge">Incluye landing page</span>
+        <div class="price-label">Implementación · pago único</div>
+        <div class="price-amount">$36,000 <small>MXN + IVA</small></div>
+        <div class="price-per">Solo el primer mes del proyecto</div>
+        <ul>
+          <li><strong>Estrategia digital completa:</strong> públicos, fases, plan de medios y KPIs</li>
+          <li><strong>Diseño y desarrollo de la landing page</strong> con compra de boletos integrada</li>
+          <li>Configuración de ticketing, Pixel de Meta y Google Analytics 4</li>
+          <li>Pruebas de compra de extremo a extremo</li>
+          <li>Calendario de contenidos del primer mes</li>
+          <li>Primer lote de producción de contenidos</li>
+        </ul>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="price-label">Gestión · fee mensual</div>
+        <div class="price-amount">$25,000 <small>MXN + IVA</small></div>
+        <div class="price-per">Cada mes, desde el inicio del proyecto</div>
+        <ul>
+          <li>Gestión de Instagram, Facebook y TikTok</li>
+          <li>36 a 40 piezas de contenido al mes + historias</li>
+          <li>Administración y optimización de la pauta</li>
+          <li>Monitoreo de medios y clipping</li>
+          <li>1 cobertura de evento al mes</li>
+          <li>Actualizaciones de la landing page</li>
+          <li>Reporte mensual de resultados</li>
+        </ul>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="price-label">Pauta publicitaria</div>
+        <div class="price-amount">$30,000 <small>MXN / mes</small></div>
+        <div class="price-per">Se paga por separado, directamente a Meta</div>
+        <ul>
+          <li>Inversión recomendada para la fase de lanzamiento</li>
+          <li>Se paga con la tarjeta del cliente, en la cuenta publicitaria del proyecto</li>
+          <li>100% destinada a anuncios: no es honorario ni pasa por terceros</li>
+          <li>Distribución por fases según el plan de medios</li>
+          <li>Ajustable según resultados y objetivos de venta</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="month-total reveal">
+      <p><strong style="color:var(--cream)">Primer mes:</strong> implementación + fee de gestión<br>Meses subsecuentes: solo fee de gestión</p>
+      <div class="amount">$61,000 <small style="font-size:14px;color:var(--muted)">MXN + IVA · después $25,000 + IVA / mes</small></div>
+    </div>
+
+    <div class="price-disclaimer reveal">
+      <strong>Mantenimiento de la landing page:</strong> el costo de implementación incluye dominio, hosting y mantenimiento durante los primeros 12 meses. A partir del segundo año se cobra un costo anual de mantenimiento de $6,000 MXN + IVA, que cubre renovación de dominio y hosting, respaldos y actualizaciones menores.
+    </div>
+
+    <div class="conditions reveal">
+      <h3>Condiciones del servicio</h3>
+      <ul class="cond-list">
+        <li>Todos los precios son en pesos mexicanos y no incluyen IVA.</li>
+        <li>Permanencia mínima de 3 meses para evaluar resultados reales.</li>
+        <li>La pauta publicitaria no está incluida en los honorarios: se paga directamente a Meta.</li>
+        <li>El fee mensual cubre la gestión de pauta hasta $30,000 MXN mensuales; inversiones mayores se cotizan por separado.</li>
+        <li>Una cobertura de evento al mes incluida.</li>
+        <li>La producción proporciona cartel oficial, fotos, videos y accesos necesarios.</li>
+        <li>Las aprobaciones de contenido se realizan en un máximo de 48 horas para no frenar el calendario.</li>
+        <li>La comisión de la plataforma de ticketing se descuenta directamente de cada boleto vendido.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="hero-cta reveal" style="justify-content:center">
+      <a class="btn btn-gold" href="mailto:[correo@contacto.com]">Aprobar propuesta</a>
+      <a class="btn btn-ghost" href="https://wa.me/[numero]?text=Hola%2C%20quiero%20avanzar%20con%20la%20propuesta%20de%20comunicaci%C3%B3n%20digital%20de%20la%20obra" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Propuesta de Estrategia y Gestión Integral de Comunicación Digital · [Nombre de la obra] · Santa Fe, Ciudad de México · Vigencia: 30 días naturales</p>
+  </div>
+</footer>
+
+<script>
+// Tabs del cronograma
+document.querySelectorAll('.tab').forEach(function(tab){
+  tab.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+    document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+
+// Animación de aparición
+var observer = new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+</script>
+</body>
+</html>
